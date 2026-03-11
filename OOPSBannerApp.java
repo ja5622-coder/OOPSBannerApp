@@ -1,66 +1,57 @@
-public class OOPSBannerApp {
+public class OOPSBannerApp{
+
+    // Static inner class to store character and its pattern
+    static class CharacterPatternMap {
+        private char character;
+        private String[] pattern;
+
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        public char getCharacter() {
+            return character;
+        }
+
+        public String[] getPattern() {
+            return pattern;
+        }
+    }
 
     public static void main(String[] args) {
 
-        // Get patterns using helper methods
-        String[] o = getOPattern();
-        String[] p = getPPattern();
-        String[] s = getSPattern();
+        // Pattern for O
+        CharacterPatternMap O = new CharacterPatternMap('O', new String[]{
+                "  *****  ",
+                " *     * ",
+                "*       *",
+                "*       *",
+                "*       *",
+                " *     * ",
+                "  *****  "
+        });
 
-        // Combine letters into final banner
-        String[] banner = new String[7];
+        // Pattern for P
+        CharacterPatternMap P = new CharacterPatternMap('P', new String[]{
+                " ******  ",
+                " *     * ",
+                " *     * ",
+                " ******  ",
+                " *       ",
+                " *       ",
+                " *       "
+        });
 
+        CharacterPatternMap[] word = {O, O, P, P};
+
+        // Print banner
         for (int i = 0; i < 7; i++) {
-            banner[i] = String.join(" ",
-                    o[i],   // First O
-                    o[i],   // Second O
-                    p[i],   // P
-                    s[i]    // S
-            );
-        }
-
-        // Print banner using enhanced for loop
-        for (String line : banner) {
+            StringBuilder line = new StringBuilder();
+            for (CharacterPatternMap cp : word) {
+                line.append(cp.getPattern()[i]).append(" ");
+            }
             System.out.println(line);
         }
-    }
-
-    // Helper Method for O
-    public static String[] getOPattern() {
-        return new String[]{
-                " ***** ",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *",
-                "*     *",
-                " ***** "
-        };
-    }
-
-    // Helper Method for P
-    public static String[] getPPattern() {
-        return new String[]{
-                "****** ",
-                "*     *",
-                "*     *",
-                "****** ",
-                "*      ",
-                "*      ",
-                "*      "
-        };
-    }
-
-    // Helper Method for S
-    public static String[] getSPattern() {
-        return new String[]{
-                " ***** ",
-                "*      ",
-                "*      ",
-                " ***** ",
-                "      *",
-                "      *",
-                " ***** "
-        };
     }
 }
