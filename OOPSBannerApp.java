@@ -1,28 +1,13 @@
-public class OOPSBannerApp{
+import java.util.HashMap;
 
-    // Static inner class to store character and its pattern
-    static class CharacterPatternMap {
-        private char character;
-        private String[] pattern;
-
-        public CharacterPatternMap(char character, String[] pattern) {
-            this.character = character;
-            this.pattern = pattern;
-        }
-
-        public char getCharacter() {
-            return character;
-        }
-
-        public String[] getPattern() {
-            return pattern;
-        }
-    }
+public class OOPSBannerApp {
 
     public static void main(String[] args) {
 
+        HashMap<Character, String[]> patternMap = new HashMap<>();
+
         // Pattern for O
-        CharacterPatternMap O = new CharacterPatternMap('O', new String[]{
+        patternMap.put('O', new String[]{
                 "  *****  ",
                 " *     * ",
                 "*       *",
@@ -33,7 +18,7 @@ public class OOPSBannerApp{
         });
 
         // Pattern for P
-        CharacterPatternMap P = new CharacterPatternMap('P', new String[]{
+        patternMap.put('P', new String[]{
                 " ******  ",
                 " *     * ",
                 " *     * ",
@@ -43,14 +28,28 @@ public class OOPSBannerApp{
                 " *       "
         });
 
-        CharacterPatternMap[] word = {O, O, P, P};
+        // Pattern for S
+        patternMap.put('S', new String[]{
+                "  *****  ",
+                " *     * ",
+                " *       ",
+                "  *****  ",
+                "       * ",
+                " *     * ",
+                "  *****  "
+        });
+
+        String word = "OOPS";
 
         // Print banner
         for (int i = 0; i < 7; i++) {
             StringBuilder line = new StringBuilder();
-            for (CharacterPatternMap cp : word) {
-                line.append(cp.getPattern()[i]).append(" ");
+
+            for (char c : word.toCharArray()) {
+                String[] pattern = patternMap.get(c);
+                line.append(pattern[i]).append(" ");
             }
+
             System.out.println(line);
         }
     }
